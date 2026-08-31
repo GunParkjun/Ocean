@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#02131d">
+
+    <title>OCEAN // THE UNKNOWN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<div id="loading-screen">
+    <div class="loading-inner">
+        <div class="loading-ring"></div>
+        <div class="loading-title">OCEAN</div>
+        <div class="loading-status">INITIALIZING DEEP SEA SYSTEM</div>
+        <div class="loading-bar">
+            <span id="loading-progress"></span>
+        </div>
+        <div id="loading-percent">00%</div>
+    </div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<header class="topbar">
+
+    <a href="#top" class="logo">
+        <span class="logo-number">07</span>
+        <span>OCEAN</span>
+        <i>//</i>
+        <span>UNKNOWN</span>
+    </a>
+
+    <div class="top-status">
+        <span class="status-dot"></span>
+        LIVE EXPLORATION
+    </div>
+
+    <button class="menu-button" id="menu-button">
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+    <button id="menu-close">×</button>
+
+    <a href="#surface">SURFACE</a>
+    <a href="#twilight">TWILIGHT</a>
+    <a href="#deep">DEEP OCEAN</a>
+    <a href="#abyss">THE ABYSS</a>
+    <a href="#explorer">EXPLORER</a>
+</div>
+
+<main id="top">
+
+<section class="hero" id="surface">
+
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-gradient"></div>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            PLANET EARTH // 71% WATER
+        </div>
+
+        <h1>
+            THE
+            <span>UNKNOWN</span>
+        </h1>
+
+        <p class="hero-description">
+            Beneath the surface lies a world darker,
+            colder and stranger than anything we see above.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#journey" class="primary-button">
+                BEGIN DESCENT
+                <span>↓</span>
+            </a>
+
+            <button class="ghost-button" id="explore-button">
+                ENTER 3D MODE
+            </button>
+        </div>
+
+        <div class="hero-data">
+
+            <div>
+                <small>MAX DEPTH</small>
+                <strong>10,935 M</strong>
+            </div>
+
+            <div>
+                <small>EARTH COVERAGE</small>
+                <strong>71%</strong>
+            </div>
+
+            <div>
+                <small>KNOWN SPECIES</small>
+                <strong>240,000+</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-side-label">
+        <span>01</span>
+        SURFACE
+    </div>
+
+    <div class="scroll-indicator">
+        <span>SCROLL TO DESCEND</span>
+        <div></div>
+    </div>
+
+</section>
+
+<section class="intro" id="journey">
+
+    <div class="section-number">01 / 05</div>
+
+    <div class="intro-title">
+
+        <p class="eyebrow">THE DESCENT</p>
+
+        <h2>
+            EVERY METER
+            <em>CHANGES EVERYTHING.</em>
+        </h2>
+
+    </div>
+
+    <div class="intro-copy">
+
+        <p class="large-copy">
+            The ocean is not one environment.
+            It is a stack of worlds.
+        </p>
+
+        <p>
+            As sunlight disappears, pressure rises and temperature
+            falls. Life adapts in ways that seem almost impossible.
+            Follow the descent from the bright surface into complete
+            darkness.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="depth-section twilight-section" id="twilight">
+
+    <div class="depth-background" id="twilight-bg"></div>
+
+    <div class="depth-info">
+
+        <div class="depth-number">200M</div>
+
+        <p class="eyebrow">ZONE 02 // TWILIGHT</p>
+
+        <h2>
+            THE
+            <em>TWILIGHT ZONE</em>
+        </h2>
+
+        <p>
+            Sunlight becomes extremely weak here.
+            Many creatures produce their own light through
+            bioluminescence.
+        </p>
+
+        <div class="zone-facts">
+
+            <div>
+                <small>LIGHT</small>
+                <strong>1%</strong>
+            </div>
+
+            <div>
+                <small>PRESSURE</small>
+                <strong>20 ATM</strong>
+            </div>
+
+            <div>
+                <small>TEMP.</small>
+                <strong>~10°C</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="creature-section">
+
+    <div class="creature-header">
+
+        <div>
+            <p class="eyebrow">LIFE IN THE DARK</p>
+
+            <h2>
+                BUILT
+                <em>DIFFERENT.</em>
+            </h2>
+        </div>
+
+        <p>
+            Ocean creatures have evolved extraordinary
+            adaptations for darkness, pressure and scarcity.
+        </p>
+
+    </div>
+
+    <div class="creature-grid">
+
+        <article class="creature-card" data-creature="jellyfish">
+
+            <div class="card-number">01</div>
+
+            <div class="creature-visual jellyfish-visual">
+                <div class="jelly-body"></div>
+                <div class="jelly-tentacle t1"></div>
+                <div class="jelly-tentacle t2"></div>
+                <div class="jelly-tentacle t3"></div>
+                <div class="jelly-tentacle t4"></div>
+            </div>
+
+            <div class="card-content">
+                <span>BIOLUMINESCENCE</span>
+                <h3>JELLYFISH</h3>
+                <p>
+                    Some species use light to attract prey,
+                    communicate or confuse predators.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="creature-card" data-creature="angler">
+
+            <div class="card-number">02</div>
+
+            <div class="creature-visual angler-visual">
+                <div class="angler-body"></div>
+                <div class="angler-mouth"></div>
+                <div class="angler-lure"></div>
+            </div>
+
+            <div class="card-content">
+                <span>DEEP SEA PREDATOR</span>
+                <h3>ANGLERFISH</h3>
+                <p>
+                    A glowing lure helps this predator
+                    attract prey in almost total darkness.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="creature-card" data-creature="whale">
+
+            <div class="card-number">03</div>
+
+            <div class="creature-visual whale-visual">
+                <div class="whale-body"></div>
+                <div class="whale-tail"></div>
+            </div>
+
+            <div class="card-content">
+                <span>GIANT OF THE OCEAN</span>
+                <h3>BLUE WHALE</h3>
+                <p>
+                    The largest known animal ever recorded
+                    lives almost entirely in the ocean.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="depth-section deep-section" id="deep">
+
+    <canvas id="deep-canvas"></canvas>
+
+    <div class="deep-overlay"></div>
+
+    <div class="depth-info">
+
+        <div class="depth-number">1000M</div>
+
+        <p class="eyebrow">ZONE 03 // MIDNIGHT</p>
+
+        <h2>
+            LIGHT
+            <em>ENDS HERE.</em>
+        </h2>
+
+        <p>
+            Below the photic zone, sunlight no longer provides
+            meaningful illumination. The ocean becomes a world
+            of darkness.
+        </p>
+
+        <div class="pressure-meter">
+
+            <div class="meter-label">
+                <span>PRESSURE</span>
+                <b>100 ATM</b>
+            </div>
+
+            <div class="meter-track">
+                <span></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="facts-section">
+
+    <div class="section-number">03 / 05</div>
+
+    <div class="facts-title">
+        <p class="eyebrow">OCEAN DATA</p>
+        <h2>
+            NUMBERS
+            <em>FROM BELOW.</em>
+        </h2>
+    </div>
+
+    <div class="facts-grid">
+
+        <div class="fact">
+            <span>01</span>
+            <strong>~11 KM</strong>
+            <p>
+                Approximate maximum depth of the
+                Mariana Trench.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>02</span>
+            <strong>3.6 KM</strong>
+            <p>
+                Average depth of the world's oceans.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>03</span>
+            <strong>70%</strong>
+            <p>
+                Roughly seventy percent of Earth's
+                surface is covered by ocean.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>04</span>
+            <strong>5%</strong>
+            <p>
+                Only a small fraction of the ocean
+                has been explored in detail.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="abyss-section" id="abyss">
+
+    <canvas id="abyss-canvas"></canvas>
+
+    <div class="abyss-glow"></div>
+
+    <div class="abyss-content">
+
+        <div class="depth-number">10,935M</div>
+
+        <p class="eyebrow">ZONE 05 // HADAL</p>
+
+        <h2>
+            THE
+            <em>ABYSS.</em>
+        </h2>
+
+        <p>
+            Pressure is enormous.
+            Temperatures approach freezing.
+            Yet life still exists.
+        </p>
+
+        <div class="final-line">
+            WE HAVE ONLY BEGUN TO LOOK.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="explorer-section" id="explorer">
+
+    <div class="explorer-heading">
+
+        <div>
+            <p class="eyebrow">INTERACTIVE LAB</p>
+
+            <h2>
+                OCEAN
+                <em>EXPLORER.</em>
+            </h2>
+        </div>
+
+        <p>
+            Rotate the underwater world.
+            Click a creature to investigate it.
+            Use the controls to change the environment.
+        </p>
+
+    </div>
+
+    <div class="explorer-frame">
+
+        <canvas id="explorer-canvas"></canvas>
+
+        <div class="explorer-hud">
+
+            <div class="hud-row">
+                <span>DEPTH</span>
+                <strong id="hud-depth">3,200 M</strong>
+            </div>
+
+            <div class="hud-row">
+                <span>TEMP.</span>
+                <strong id="hud-temp">4.2°C</strong>
+            </div>
+
+            <div class="hud-row">
+                <span>PRESSURE</span>
+                <strong id="hud-pressure">320 ATM</strong>
+            </div>
+
+            <div class="hud-divider"></div>
+
+            <button id="lights-button">LIGHTS ON</button>
+
+        </div>
+
+        <div class="explorer-tip">
+            DRAG TO ROTATE<br>
+            CLICK CREATURES
+        </div>
+
+    </div>
+
+    <div class="explorer-controls">
+
+        <button data-depth="surface">SURFACE</button>
+        <button data-depth="twilight">200M</button>
+        <button data-depth="midnight">1000M</button>
+        <button data-depth="abyss">6000M</button>
+
+    </div>
+
+</section>
+
+<section class="end-section">
+
+    <div class="end-number">END OF DESCENT</div>
+
+    <h2>
+        THE OCEAN
+        <br>
+        IS STILL
+        <em>WAITING.</em>
+    </h2>
+
+    <p>
+        More than a place, the ocean is a system
+        that connects every part of our planet.
+    </p>
+
+    <a href="#top" class="back-button">
+        RETURN TO SURFACE ↑
+    </a>
+
+</section>
+
+</main>
+
+<div class="creature-modal" id="creature-modal">
+
+    <div class="modal-inner">
+
+        <button id="modal-close">×</button>
+
+        <p class="eyebrow" id="modal-category"></p>
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-description"></p>
+
+        <div class="modal-facts">
+
+            <div>
+                <small>DEPTH</small>
+                <strong id="modal-depth"></strong>
+            </div>
+
+            <div>
+                <small>ADAPTATION</small>
+                <strong id="modal-adaptation"></strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <div>
+        <strong>OCEAN // UNKNOWN</strong>
+    </div>
+
+    <div>
+        EDUCATIONAL DIGITAL EXPERIENCE
+    </div>
+
+    <div>
+        2026
+    </div>
+
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
